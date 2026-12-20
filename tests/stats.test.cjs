@@ -8,16 +8,16 @@ const source = fs.readFileSync(path.join(__dirname, "../stats.js"), "utf8");
 const PREF = "ffvl.stats.optin.v1", QUEUE = "ffvl.stats.queue.v1";
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
-function setup({ code = "test-stats", online = true, consent = false,
+function setup({ code = "test-stats", online = true, consent = false, defaultOn = true,
     host = "freddbox-hub.github.io", privacy = false, storage = new Map(), fail = false } = {}) {
   const events = {}, requests = [], el = new Map();
-  for (const id of ["stats-privacy", "stats-choice", "stats-status"]) {
+  for (const id of ["stats-privacy", "stats-choice", "stats-status", "stats-summary"]) {
     el.set(id, { hidden: true, checked: false, disabled: false,
       addEventListener(name, fn) { events[id + name] = fn; } });
   }
   if (consent) storage.set(PREF, "yes");
   const document = { readyState: "complete", visibilityState: "visible",
-    currentScript: { dataset: { goatcounter: code } },
+    currentScript: { dataset: { goatcounter: code, statsDefault: defaultOn ? "on" : "" } },
     getElementById(id) { return el.get(id); },
     addEventListener(name, fn) { events[name] = fn; } };
   const navigator = { onLine: online, globalPrivacyControl: privacy };
@@ -34,14 +34,14 @@ function setup({ code = "test-stats", online = true, consent = false,
     reconnect() { fail = false; navigator.onLine = true; events.online(); }
   };
 }
-test("aucune transmission avant configuration, consentement ou en développement", async () => {
-  for (const options of [{code:"",consent:true},{},{host:"localhost",consent:true},{privacy:true,consent:true}]) {
+test("aucune transmission sans configuration, en développement, avec refus ou signal de confidentialité", async () => {
+  for (const options of [{code:"",consent:true},{defaultOn:false},{storage:new Map([[PREF,"no"]])},{host:"localhost",consent:true},{privacy:true,consent:true}]) {
     const s = setup(options); s.stats.finish(); s.stats.card(["V"]); await settle();
     assert.equal(s.requests.length,0); assert.equal(s.storage.has(QUEUE),false);
   }
 });
-test("consentement, visite, corrections répétées, niveaux combinés et fin de session", async () => {
-  const s = setup(); s.choose(true);
+test("activation par défaut, visite, corrections répétées, niveaux combinés et fin de session", async () => {
+  const s = setup(); assert.equal(s.el.get("stats-choice").checked,true);
   s.stats.card(["B","V","B"]); s.stats.card(["B","V"]); s.stats.finish(); s.stats.card(["invalid"]);
   await settle();
   assert.deepEqual(s.requests.map(x=>x.url.searchParams.get("p")),
@@ -76,4 +76,11 @@ test("événements vieux de 7 jours et éléments illicites ignorés", async () 
   const storage=new Map([[QUEUE,JSON.stringify([{name:"session-terminee",id:"a",at:Date.now()-8*86400000},{name:"code-question-personnel",id:"b",at:Date.now()}])]]);
   const s=setup({storage,consent:true}); await settle();
   assert.deepEqual(s.requests.map(x=>x.url.searchParams.get("p")),["/ffvl-flashcards/"]);
+});
+
+test("refus antérieur conservé et réactivation manuelle possible", async () => {
+  const s = setup({storage:new Map([[PREF,"no"]])});
+  await settle(); assert.equal(s.requests.length,0); assert.equal(s.el.get("stats-choice").checked,false);
+  s.choose(true); await settle(); assert.equal(s.requests.length,1);
+  s.choose(false); s.stats.finish(); await settle(); assert.equal(s.requests.length,1);
 });

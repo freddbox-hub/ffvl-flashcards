@@ -2,6 +2,7 @@
 (() => {
   "use strict";
   const code = document.currentScript?.dataset.goatcounter || "";
+  const defaultOn = document.currentScript?.dataset.statsDefault === "on";
   const endpoint = /^[a-z0-9][a-z0-9-]*$/.test(code)
     ? "https://" + code + ".goatcounter.com/count" : null;
   const PREF = "ffvl.stats.optin.v1";
@@ -13,16 +14,18 @@
   const production = location.protocol === "https:" &&
     location.hostname === "freddbox-hub.github.io" &&
     location.pathname.startsWith("/ffvl-flashcards/") && window.top === window;
-  let sending = false, visitQueued = false, activeRequest = null;
+  let sending = false, visitQueued = false, activeRequest = null, refusedInPage = false;
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const write = (key, value) => {
     try { localStorage.setItem(key, value); return true; } catch { return false; }
   };
   const clearQueue = () => { try { localStorage.removeItem(QUEUE); } catch {} };
+  // Conserver les choix explicites de la version précédente, y compris les refus.
+  const preference = () => !refusedInPage && (read(PREF) === "yes" || (read(PREF) === null && defaultOn));
   const allowed = () => Boolean(endpoint && production &&
     navigator.doNotTrack !== "1" && window.doNotTrack !== "1" &&
     navigator.globalPrivacyControl !== true && !navigator.webdriver &&
-    read(PREF) === "yes");
+    preference());
   function pending() {
     try {
       const items = JSON.parse(read(QUEUE) || "[]");
@@ -109,10 +112,11 @@
     const panel = document.getElementById("stats-privacy");
     const checkbox = document.getElementById("stats-choice");
     const status = document.getElementById("stats-status");
+    const summary = document.getElementById("stats-summary");
     if (!endpoint || !production || !panel || !checkbox || !status) return;
     panel.hidden = false;
     const refresh = () => {
-      checkbox.checked = read(PREF) === "yes";
+      checkbox.checked = preference();
       checkbox.disabled = navigator.doNotTrack === "1" || window.doNotTrack === "1" ||
         navigator.globalPrivacyControl === true || navigator.webdriver;
       if (checkbox.disabled) {
@@ -121,14 +125,18 @@
       } else {
         status.textContent = checkbox.checked ? "Statistiques activées." : "Statistiques désactivées.";
       }
+      if (summary) summary.textContent = checkbox.checked ? "Statistiques d’utilisation : activées – réglages" : "Statistiques d’utilisation : désactivées – réglages";
     };
     refresh();
     checkbox.addEventListener("change", () => {
-      if (!write(PREF, checkbox.checked ? "yes" : "no")) {
+      const choice = checkbox.checked;
+      if (!write(PREF, choice ? "yes" : "no")) {
+        if (!choice) { refusedInPage = true; stop(); }
         refresh();
         status.textContent = "Impossible d’enregistrer ce choix sur cet appareil.";
         return;
       }
+      refusedInPage = false;
       refresh();
       if (allowed()) { visit(); void flush(); } else stop();
     });
