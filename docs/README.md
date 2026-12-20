@@ -1,3 +1,5 @@
+> **Note de mise à jour – 20 décembre 2026 :** ce document conserve le cahier des charges initial. Le suivi des points et l’historique des dix dernières sessions notées ont depuis été ajoutés, sans mode examen. Pour les fonctionnalités actuelles et les crédits/licences du projet source, consulter le [README principal](../README.md) et la [licence MIT de QCM FFVL](../LICENSE-QCMFFVL.txt).
+
 1. PRÉSENTATION DU PROJET
 Nom du projet
 

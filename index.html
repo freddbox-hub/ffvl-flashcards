@@ -9,8 +9,49 @@
     <title>FFVL Flashcards</title>
     <script type="module" crossorigin src="./index-progression-v1.js"></script>
     <link rel="stylesheet" crossorigin href="./index-C2Gf9r3Z.css">
-  <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
+  <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script><style>
+    .app-credits {max-width:720px;margin:0 auto 24px;padding:0 16px;color:var(--muted);font-size:.875rem}
+    .app-credits summary {cursor:pointer;min-height:44px;display:list-item;padding:12px 0;color:var(--accent);font-weight:650}
+    .app-credits details[open] {background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:0 14px 14px}
+    .app-credits a {color:var(--accent);overflow-wrap:anywhere}
+    .app-credits pre {white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.55}
+  </style></head>
   <body>
     <div id="root"></div>
+    <footer class="app-credits">
+      <details>
+        <summary>À propos et crédits</summary>
+        <p><strong>FFVL Flashcards</strong> — application indépendante et gratuite d’aide aux révisions, développée par Fred BARRACO.</p>
+        <p>Les questions, réponses et barèmes proviennent du projet <a href="https://github.com/jruffet/qcmffvl">QCM FFVL</a>, réutilisés avec l’accord de Jérémy Ruffet dans le respect de la licence MIT.</p>
+        <p>Merci à Jérémy Ruffet pour son travail et son partage.</p>
+        <p>Cette application n’est pas une application officielle de la FFVL. Elle complète les outils de formation et ne se substitue ni à l’enseignement d’un moniteur ni aux examens fédéraux.</p>
+        <details>
+          <summary>Licence MIT du projet source QCM FFVL</summary>
+          <pre>The MIT License (MIT)
+
+Copyright (c) 2014-2026 Jérémy Ruffet
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre>
+        </details>
+        <p><a href="https://github.com/freddbox-hub/ffvl-flashcards">Dépôt de FFVL Flashcards</a></p>
+      </details>
+    </footer>
   </body>
 </html>
