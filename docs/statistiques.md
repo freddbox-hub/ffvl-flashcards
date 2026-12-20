@@ -2,10 +2,10 @@
 
 ## Activation (avant publication)
 
-1. Créer un compte et un site sur https://www.goatcounter.com/signup. Utiliser un site uniquement pour FFVL Flashcards et laisser le tableau de bord privé.
-2. Dans `index.html`, remplacer `data-goatcounter=""` par le **code public du site** uniquement (ex. `data-goatcounter="mon-site"`). Ne jamais mettre de mot de passe ni de clé API dans le dépôt. Tant que ce champ est vide, aucune statistique ne part et le contrôle est masqué.
+1. Compte créé : https://freddbox.goatcounter.com/. Vérifier que le site est réservé à FFVL Flashcards et que le tableau de bord reste privé.
+2. Le code public `freddbox` est configuré dans `index.html`. Ne jamais mettre de mot de passe ni de clé API dans le dépôt. La collecte reste désactivée pour chaque utilisateur tant qu’il ne donne pas son accord.
 3. Vérifier les réglages de collecte dans GoatCounter : conserver les sessions activées pour dédupliquer les visites, laisser la collecte des pages vues individuelles désactivée, et limiter la conservation et les données au nécessaire. Vérifier les conditions de confidentialité du service et l'information des utilisateurs avant activation.
-4. Mettre à jour la révision de `index.html` dans `sw.js` pour diffuser la configuration aux PWA déjà installées.
+4. La révision de `index.html` dans `sw.js` a été mise à jour pour diffuser la configuration aux PWA déjà installées.
 5. Sur GitHub Pages, accepter la mesure facultative, corriger plusieurs cartes du même niveau et terminer une session. Vérifier les nombres dans le tableau de bord, tester un parcours hors ligne et le retour de connexion, puis décocher et vérifier l'absence de nouveaux événements. Les tests locaux n'envoient rien.
 
 ## Lecture du tableau de bord
