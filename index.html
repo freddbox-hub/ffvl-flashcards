@@ -7,6 +7,7 @@
     <link rel="icon" type="image/png" href="./flashcard-192.png">
     <link rel="apple-touch-icon" href="./flashcard-180.png">
     <title>FFVL Flashcards</title>
+    <script defer src="./stats.js" data-goatcounter="freddbox"></script>
     <script type="module" crossorigin src="./index-progression-v1.js"></script>
     <link rel="stylesheet" crossorigin href="./index-C2Gf9r3Z.css">
   <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script><style>
@@ -19,6 +20,11 @@
   <body>
     <div id="root"></div>
     <footer class="app-credits">
+      <section id="stats-privacy" hidden>
+        <p><label><input id="stats-choice" type="checkbox"> Contribuer aux statistiques facultatives</label></p>
+        <p>Pour évaluer l’utilité de l’application, les visites, les sessions terminées et les cartes corrigées par niveau peuvent être comptées via <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a>. Aucun compte, cookie de suivi, réponse, score, favori ni identifiant de question n’est transmis. GoatCounter traite temporairement l’adresse IP et les informations du navigateur. Les événements en attente sont conservés sur cet appareil jusqu’à leur transmission ou leur expiration au bout de 7 jours (suppression à la prochaine ouverture). Tu peux décocher à tout moment pour arrêter la mesure et supprimer les événements en attente, sans conséquence sur tes révisions.</p>
+        <p id="stats-status" role="status"></p>
+      </section>
       <details>
         <summary>À propos et crédits</summary>
         <p><strong>FFVL Flashcards</strong> — application indépendante et gratuite d’aide aux révisions, développée par Fred BARRACO.</p>
